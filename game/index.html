@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <div id="brand"><span id="logo">◐</span><div><h1>TWIN POSTCARDS</h1><p id="subtitle">spot the difference</p></div></div>
+    <div id="counter" aria-live="polite"><b id="leftNum">10</b><span>LEFT</span></div>
+    <div id="meters">
+      <div id="timerRow"><span id="clock">3:00</span><div id="timerTrack"><div id="timerBar"></div></div><span id="streak">🔥 ×0</span></div>
+      <div id="scoreRow"><span id="sceneName">Harbor at Dawn</span><span id="score">SCORE 0</span><span id="foundDots"></span></div>
+    </div>
+    <nav id="tools">
+      <button id="hintBtn" title="Hint (H)">💡 Hint <b id="hintNum">3</b></button>
+      <button id="zoomBtn" title="Magnifier (Z)">🔍 Zoom</button>
+      <button id="pauseBtn" title="Pause (P)">⏸</button>
+      <button id="soundBtn" title="Sound (M)">🔊</button>
+      <button id="menuBtn" title="All postcards (Esc)">▦ Levels</button>
+    </nav>
+  </header>
+
+  <main id="boards">
+    <figure class="panel"><figcaption>ORIGINAL</figcaption><canvas id="left" width="800" height="600"></canvas></figure>
+    <div id="vs">VS</div>
+    <figure class="panel"><figcaption>THE TWIN — <em>something changed…</em></figcaption><canvas id="right" width="800" height="600"></canvas></figure>
+  </main>
+
+  <footer id="statusbar">
+    <p id="status">Click a difference in either postcard. Wrong clicks cost 5 seconds!</p>
+    <p id="keys">Arrows + Enter · Tab switch side · H hint · Z magnifier · P pause · R restart</p>
+  </footer>
+
+  <section id="menu" class="overlay">
+    <h2>◐ TWIN POSTCARDS</h2>
+    <p class="tag">Eight hand-drawn postcards. Each twin hides <b>10–12 changes</b>.<br>
+    Find them all before the clock runs out — chain finds for streak bonuses.</p>
+    <div id="cards"></div>
+    <div id="menuFoot">
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="relaxed">Relaxed · no clock</option>
+          <option value="classic" selected>Classic · timed</option>
+          <option value="expert">Expert · half time, double score</option>
+        </select>
+      </label>
+      <span id="campaign">Campaign score 0 · ★ 0/24</span>
+    </div>
+    <p class="how">🖱 Click either picture &nbsp;·&nbsp; 💡 3 hints &nbsp;·&nbsp; 🔍 magnifier &nbsp;·&nbsp; ⌨ full keyboard play &nbsp;·&nbsp; wrong click −5s</p>
+  </section>
+
+  <section id="done" class="overlay hidden">
+    <h2 id="doneTitle">Postcard complete!</h2>
+    <div id="stars">★★★</div>
+    <p id="doneText"></p>
+    <div class="row">
+      <button id="againBtn">↻ Replay</button>
+      <button id="nextBtn" class="primary">Next postcard →</button>
+      <button id="doneMenuBtn">▦ Levels</button>
+    </div>
+  </section>
+
+  <section id="paused" class="overlay hidden">
+    <h2>⏸ Paused</h2>
+    <p class="tag">The twin isn't going anywhere.</p>
+    <div class="row"><button id="resumeBtn" class="primary">▶ Resume</button><button id="restartBtn">↻ Restart</button><button id="pauseMenuBtn">▦ Levels</button></div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
